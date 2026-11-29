@@ -171,6 +171,34 @@ section { padding-block: 96px; }
 .facades { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
 .facades figure { margin: 0; position: relative; }
 .facades img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+.models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+.model { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.model > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.model h3 { font-size: 28px; }
+.model .spec { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 4px 18px; margin: 0; }
+.model .spec div { display: grid; }
+.model .spec dt { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.model .spec dd { margin: 0; font-family: var(--f-display); font-size: 22px; }
+.model .rooms { columns: 1; margin-top: 4px; }
+.model details { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.model summary { cursor: pointer; padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--clay); }
+.model details .plans { display: grid; gap: 10px; padding: 0 12px 12px; }
+.model details figure { margin: 0; background: #fff; border-radius: 4px; padding: 8px; }
+.model details img { width: 100%; }
+.model details figcaption { font-size: 12px; color: #555; text-align: center; padding-top: 4px; }
+@media (max-width: 900px) { .models { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .models { grid-template-columns: 1fr; } }
+.interiors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 56px; }
+.interiors figure { margin: 0; position: relative; min-width: 0; }
+.interiors img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+@media (max-width: 760px) { .interiors { grid-template-columns: 1fr 1fr; } }
+.ventajas { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.ventajas li { display: grid; gap: 8px; justify-items: start; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); min-width: 0; }
+.ventajas svg { width: 28px; height: 28px; fill: none; stroke: var(--clay); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ventajas b { font-size: 15px; }
+.ventajas small { color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) { .ventajas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ventajas { grid-template-columns: 1fr 1fr; } }
 .price { margin-top: 28px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); display: grid; gap: 8px; }
 .price dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0; font-size: 15px; }
 .price dt { color: var(--muted); }
@@ -309,10 +337,10 @@ footer .mark-simbolo { height: 30px; }
 
 <dl class="facts" aria-label="Datos clave">
   <div class="wrap">
-    <div class="fact"><dt>Solar + casa</dt><dd>Desde 150 m² · casa de 88 m²</dd></div>
+    <div class="fact"><dt>Viviendas</dt><dd>3 modelos · 63 a 88 m²</dd></div>
     <div class="fact"><dt>Ubicación</dt><dd>Muñoz, Puerto Plata</dd></div>
     <div class="fact"><dt>Playa Dorada</dt><dd>5 min · ≈3 km</dd></div>
-    <div class="fact"><dt>Acceso</dt><dd>Carretera DR-5</dd></div>
+    <div class="fact"><dt>Solares</dt><dd>Desde 150 m²</dd></div>
   </div>
 </dl>
 
@@ -374,6 +402,17 @@ footer .mark-simbolo { height: 30px; }
       <img src="img/vista-aerea.jpg" alt="Vista aérea del proyecto con el río y las manzanas de solares" width="1800" height="1164" loading="lazy">
       <figcaption class="cap">Un entorno donde el paisaje define la experiencia</figcaption>
     </figure>
+    <div class="split mp" style="margin-top:56px">
+      <div class="head">
+        <span class="eyebrow">Etapas de desarrollo</span>
+        <h2>Un proyecto en 3 etapas</h2>
+        <p>El desarrollo se ejecuta por etapas, para avanzar de forma ordenada en infraestructura, calles y servicios en cada zona del proyecto.</p>
+      </div>
+      <figure>
+        <img src="img/etapas.jpg" alt="Master plan con las etapas de desarrollo 1, 2 y 3 junto al río Muñoz" width="1800" height="1165" loading="lazy">
+        <figcaption class="cap">Master plan · etapas de desarrollo</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -383,6 +422,13 @@ footer .mark-simbolo { height: 30px; }
       <span class="eyebrow">Espacios para vivir en comunidad</span>
       <h2>Amenidades</h2>
     </div>
+    <ul class="ventajas" aria-label="Ventajas del proyecto">
+      <li><svg viewBox="0 0 32 32"><path d="M16 4l10 4v7c0 7-4.5 11-10 13C10.5 26 6 22 6 15V8z"/><path d="M12 16l3 3 5-6"/></svg><b>Garita de seguridad</b></li>
+      <li><svg viewBox="0 0 32 32"><rect x="8" y="14" width="16" height="12" rx="2"/><path d="M11 14v-3a5 5 0 0 1 10 0v3"/></svg><b>Proyecto cerrado</b></li>
+      <li><svg viewBox="0 0 32 32"><path d="M12 4L7 28"/><path d="M20 4l5 24"/><path d="M16 6v4M16 14v4M16 22v4"/></svg><b>Calles asfaltadas</b></li>
+      <li><svg viewBox="0 0 32 32"><path d="M5 12l3-6h16l3 6"/><path d="M5 12h22v3a3 3 0 0 1-5.5 1.5A3 3 0 0 1 16 16a3 3 0 0 1-5.5.5A3 3 0 0 1 5 15z"/><path d="M7 17v9h18v-9"/></svg><b>Plaza comercial</b></li>
+      <li><svg viewBox="0 0 32 32"><path d="M16 4s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z"/><path d="M17 12l-3 6h4l-3 6"/></svg><b>Servicios incluidos</b><small>Acueducto, electricidad, drenaje sanitario y pluvial</small></li>
+    </ul>
     <div class="amen">
       <article><img src="img/acceso-entrada.jpg" alt="Entrada de acceso con caseta de control, muros de piedra y vegetación tropical" loading="lazy"><span class="n">01</span><h3>Acceso</h3><p>Un acceso que establece la identidad del proyecto mediante una arquitectura sobria y materiales naturales.</p></article>
       <article><img src="img/parque-sendero.jpg" alt="Parque lineal con ciclovía y personas caminando" loading="lazy"><span class="n">02</span><h3>Parque lineal</h3><p>Un recorrido peatonal integrado al paisaje que conecta distintas áreas del proyecto y promueve el disfrute de los espacios al aire libre.</p></article>
@@ -410,32 +456,65 @@ footer .mark-simbolo { height: 30px; }
       <li><span class="ic"><svg viewBox="0 0 32 32"><path d="M5 15L16 6l11 9"/><path d="M8 13v13h16V13"/><path d="M16 23s-4-2.4-4-5a2 2 0 0 1 4-1 2 2 0 0 1 4 1c0 2.6-4 5-4 5z"/></svg></span><b>Hogar</b></li>
     </ol>
 
-    <div class="house">
-      <figure class="plan">
-        <img src="img/tipologia-planta.jpg" alt="Planta arquitectónica de la tipología de vivienda de 3 habitaciones" width="854" height="1009" loading="lazy">
-      </figure>
-      <div>
-        <span class="eyebrow">Tipología de vivienda</span>
-        <h3 style="font-size:clamp(28px,3.4vw,38px);margin-top:10px">88 m² · 3 habitaciones · 2 baños · marquesina</h3>
+    <div class="models">
+      <article class="model">
+        <img src="img/tipologia-a.jpg" alt="Fachada de la tipología A, casa de un nivel con galería frontal" width="1600" height="1035" loading="lazy">
+        <span class="eyebrow">Tipología A</span>
+        <h3>2 habitaciones · 1 nivel</h3>
+        <dl class="spec"><div><dt>Solar</dt><dd>150 m²</dd></div><div><dt>Casa</dt><dd>63 m²</dd></div><div><dt>Hab.</dt><dd>2</dd></div><div><dt>Baños</dt><dd>1</dd></div></dl>
         <ul class="rooms">
-          <li>Ingreso y marquesina</li>
-          <li>Sala</li>
-          <li>Comedor</li>
-          <li>Cocina</li>
+          <li>Galería, sala y comedor</li>
+          <li>Cocina con despensa</li>
+          <li>Habitación principal y habitación 2, con clósets</li>
+          <li>Baño compartido</li>
           <li>Área de lavado</li>
-          <li>Blancos</li>
-          <li>Hab. principal con walk-in closet y baño</li>
-          <li>Habitación 2 con clóset</li>
-          <li>Habitación 3 con clóset</li>
-          <li>Baño 2</li>
+          <li>Marquesina para 2 vehículos</li>
         </ul>
-        <div class="facades">
-          <figure><img src="img/tipologia-a.jpg" alt="Fachada de la tipología A" loading="lazy"><figcaption class="cap">Tipología A</figcaption></figure>
-          <figure><img src="img/tipologia-b.jpg" alt="Fachada de la tipología B" loading="lazy"><figcaption class="cap">Tipología B</figcaption></figure>
-        </div>
+        <details><summary>Ver planta</summary><div class="plans"><figure><img src="img/planta-a.jpg" alt="Planta de la tipología A" width="900" height="1225" loading="lazy"></figure></div></details>
+      </article>
+      <article class="model">
+        <img src="img/tipologia-b.jpg" alt="Fachada de la tipología B, casa de un nivel con piedra y madera" width="1600" height="1037" loading="lazy">
+        <span class="eyebrow">Tipología B</span>
+        <h3>3 habitaciones · 1 nivel</h3>
+        <dl class="spec"><div><dt>Solar</dt><dd>150 m²</dd></div><div><dt>Casa</dt><dd>88 m²</dd></div><div><dt>Hab.</dt><dd>3</dd></div><div><dt>Baños</dt><dd>2</dd></div></dl>
+        <ul class="rooms">
+          <li>Entrada y marquesina</li>
+          <li>Sala, comedor y cocina</li>
+          <li>Hab. principal con walk-in closet y baño</li>
+          <li>Habitaciones 2 y 3 con clóset</li>
+          <li>Baño compartido y closet de blancos</li>
+          <li>Área de lavado y terraza</li>
+        </ul>
+        <details><summary>Ver planta</summary><div class="plans"><figure><img src="img/planta-b.jpg" alt="Planta de la tipología B" width="900" height="1347" loading="lazy"></figure></div></details>
+      </article>
+      <article class="model">
+        <img src="img/tipologia-c.jpg" alt="Fachada de la tipología C, casa de dos niveles" width="1200" height="1249" loading="lazy">
+        <span class="eyebrow">Tipología C</span>
+        <h3>3 habitaciones · 2 niveles</h3>
+        <dl class="spec"><div><dt>Solar</dt><dd>150 m²</dd></div><div><dt>Casa</dt><dd>86 m²</dd></div><div><dt>Hab.</dt><dd>3</dd></div><div><dt>Baños</dt><dd>2½</dd></div></dl>
+        <ul class="rooms">
+          <li>Planta baja: terraza frontal, sala, comedor y cocina</li>
+          <li>Área de lavado, baño de visita y terraza trasera</li>
+          <li>Planta alta: hab. principal con baño</li>
+          <li>Habitaciones 2 y 3</li>
+          <li>Baño compartido y closet de ropa blanca</li>
+        </ul>
+        <details><summary>Ver plantas</summary><div class="plans"><figure><img src="img/planta-c-baja.jpg" alt="Planta baja de la tipología C" width="900" height="1417" loading="lazy"><figcaption>Planta baja</figcaption></figure><figure><img src="img/planta-c-alta.jpg" alt="Planta alta de la tipología C" width="900" height="1383" loading="lazy"><figcaption>Planta alta</figcaption></figure></div></details>
+      </article>
+    </div>
+
+    <div class="interiors" aria-label="Vistas interiores">
+      <figure><img src="img/interior-sala.jpg" alt="Sala y comedor con luz natural" loading="lazy"><figcaption class="cap">Sala</figcaption></figure>
+      <figure><img src="img/interior-cocina.jpg" alt="Cocina con gabinetes de madera y electrodomésticos de acero" loading="lazy"><figcaption class="cap">Cocina</figcaption></figure>
+      <figure><img src="img/interior-dormitorio.jpg" alt="Dormitorio con ventana hacia la vegetación" loading="lazy"><figcaption class="cap">Dormitorio</figcaption></figure>
+      <figure><img src="img/interior-bano.jpg" alt="Baño con ducha de vidrio" loading="lazy"><figcaption class="cap">Baño</figcaption></figure>
+    </div>
+
+    <div class="house" style="grid-template-columns:1fr;margin-top:48px">
+      <div>
         <div class="price" id="precio">
           <span class="eyebrow">Precio y plan de pago</span>
-          <p class="big"><small>Precio de salida · solar desde 150 m² con casa de 88 m²</small>US$119,500</p>
+          <p class="big"><small>Precio de salida · solar + casa</small>US$119,500</p>
           <ol class="pay">
             <li><b>US$1,000</b><span>Separación<small>Forma parte del inicial</small></span></li>
             <li><b>20%</b><span>Inicial, a completar en 12 meses (incluye la separación)<small>US$23,900</small></span></li>
@@ -444,7 +523,7 @@ footer .mark-simbolo { height: 30px; }
           <p class="example">Ejemplo sobre el precio de salida: el inicial es de US$23,900. Restando los US$1,000 de la separación, quedan US$22,900 en 12 cuotas de unos <b>US$1,908</b> al mes.</p>
           <dl>
             <dt>Solares</dt><dd>Desde 150 m²</dd>
-            <dt>Casa</dt><dd>88 m² de construcción</dd>
+            <dt>Casas</dt><dd>De 63 a 88 m² de construcción</dd>
           </dl>
         </div>
       </div>
@@ -460,11 +539,12 @@ footer .mark-simbolo { height: 30px; }
         <h2>A 5 minutos de Playa Dorada</h2>
       </div>
       <ul class="dist">
-        <li><span class="t">3 min</span><span>Punta Bergantín</span></li>
+        <li><span class="t">2 min</span><span>Carretera Puerto Plata–Sosúa (DR-5)<small>≈1 km</small></span></li>
+        <li><span class="t">5 min</span><span>Punta Bergantín<small>≈4 km</small></span></li>
         <li><span class="t">5 min</span><span>Playa Dorada<small>≈3 km</small></span></li>
         <li><span class="t">7–9 min</span><span>Supermercados Bravo y Jumbo</span></li>
-        <li><span class="t">8 min</span><span>Puerto Plata</span></li>
-        <li><span class="t">20 min</span><span>Aeropuerto Internacional Gregorio Luperón<small>≈8 km en línea recta</small></span></li>
+        <li><span class="t">15 min</span><span>Centro de Puerto Plata<small>≈9 km</small></span></li>
+        <li><span class="t">20 min</span><span>Aeropuerto Internacional Gregorio Luperón<small>≈13 km por carretera</small></span></li>
       </ul>
     </div>
     <div>
@@ -480,17 +560,17 @@ footer .mark-simbolo { height: 30px; }
           <path class="link" d="M520 178L274 234"/>
           <circle class="pt" cx="120" cy="96" r="6"/>
           <text class="lbl" x="132" y="92">Puerto Plata</text>
-          <text class="km" x="132" y="110">8 min</text>
+          <text class="km" x="132" y="110">15 min</text>
           <circle class="pt" cx="300" cy="128" r="6"/>
           <text class="lbl" x="312" y="124">Playa Dorada</text>
           <text class="km" x="312" y="142">≈3 km · 5 min</text>
           <path class="link" d="M408 104L272 232"/>
           <circle class="pt" cx="408" cy="104" r="6"/>
           <text class="lbl" x="420" y="122">Punta Bergantín</text>
-          <text class="km" x="420" y="139">3 min</text>
+          <text class="km" x="420" y="139">5 min</text>
           <circle class="pt" cx="520" cy="178" r="6"/>
           <text class="lbl" x="400" y="170">Aeropuerto G. Luperón</text>
-          <text class="km" x="452" y="200">≈8 km · 20 min</text>
+          <text class="km" x="452" y="200">≈13 km · 20 min</text>
           <text x="20" y="200" style="font-size:11px">DR-5</text>
           <circle class="halo" cx="270" cy="233" r="20"/>
           <circle class="home" cx="270" cy="233" r="8"/>
@@ -499,7 +579,7 @@ footer .mark-simbolo { height: 30px; }
       </div>
       <div class="loc-text">
         <p>Ubicado junto a la carretera principal DR-5, Prados del Río cuenta con una conexión directa hacia Punta Bergantín, Playa Dorada, Puerto Plata y el Aeropuerto Gregorio Luperón, con supermercados como Bravo y Jumbo a pocos minutos.</p>
-        <p>Una ubicación estratégica que permite disfrutar de la oferta turística y los servicios de Puerto Plata, manteniendo la comodidad de contar con todo a pocos minutos de distancia.</p>
+        <p>Una ubicación estratégica que permite disfrutar de la oferta turística y los servicios de Puerto Plata, manteniendo la comodidad de contar con todo a pocos minutos de distancia. Además, se encuentra a solo 10 minutos de la futura Carretera Ámbar.</p>
       </div>
     </div>
   </div>
@@ -540,11 +620,12 @@ footer .mark-simbolo { height: 30px; }
     </div>
     <div class="split">
       <dl class="info">
-        <div><dt>Teléfono / WhatsApp</dt><dd><span class="ph">+1 (809) 000-0000</span></dd></div>
+        <div><dt>Teléfono / WhatsApp</dt><dd><a href="https://wa.me/18495350101">+1 849 535 0101</a></dd></div>
         <div><dt>Correo</dt><dd><a href="mailto:ventas@residencialpradosdelrio.com">ventas@residencialpradosdelrio.com</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/residencialpradosdelrio_pop/">@residencialpradosdelrio_pop</a></dd></div>
         <div><dt>Oficina de ventas</dt><dd><span class="ph">Dirección y horario</span></dd></div>
         <div><dt>Desarrolla</dt><dd>Rasi Group</dd></div>
-        <div><dt>Proyecto</dt><dd>Residencial Los Prados, Muñoz, Puerto Plata</dd></div>
+        <div><dt>Proyecto</dt><dd>Residencial Prados del Río, sector Muñoz, Puerto Plata</dd></div>
       </dl>
       <form id="lead-form" novalidate>
         <label>Nombre<input id="f-name" name="nombre" autocomplete="name" required></label>
@@ -555,6 +636,7 @@ footer .mark-simbolo { height: 30px; }
             <option>Solar</option>
             <option>Solar + vivienda (Tipología A)</option>
             <option>Solar + vivienda (Tipología B)</option>
+            <option>Solar + vivienda (Tipología C)</option>
             <option>Información general</option>
           </select>
         </label>
